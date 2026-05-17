@@ -1,0 +1,25 @@
+services:
+  backend:
+    container_name: effective-mobile-backend
+    build:
+      context: ./backend
+    expose:
+      - "8080"
+    networks:
+      - app-network
+
+  nginx:
+    container_name: effective-mobile-nginx
+    image: nginx:stable-alpine
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
